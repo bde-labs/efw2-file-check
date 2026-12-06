@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "efw2-file-check"
+version = "0.1.0"
+description = "Check the structure and totals of SSA EFW2 wage files offline."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ['efw2', 'payroll', 'validation', 'w2']
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Topic :: Software Development :: Quality Assurance"]
+dependencies = []
+
+[project.scripts]
+efw2-file-check = "efw2_file_check.cli:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/efw2-file-check"
+Repository = "https://github.com/bde-labs/efw2-file-check"
+Issues = "https://github.com/bde-labs/efw2-file-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["efw2_file_check*"]
