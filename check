@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+feed() { python3 -B -m efw2_file_check.samples "$1" | python3 -B -m efw2_file_check /dev/stdin >/dev/null 2>&1; }
+feed valid || { echo "expected exit 0 for the valid sample"; fail=1; }
+feed compact || { echo "expected exit 0 for the compact sample"; fail=1; }
+feed bad; [ $? -eq 1 ] || { echo "expected exit 1 for the bad sample"; fail=1; }
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fi
+exit $fail
